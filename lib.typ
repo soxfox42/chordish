@@ -6,12 +6,32 @@
 #let used-chords = state("used-chords", (:))
 #let add-chord(chord) = used-chords.update(c => c + ((chord.name): chord.frets))
 
+// Helpers
+#let content-to-string(c) = {
+  if type(c) == str {
+    return c
+  }
+  if c.has("text") {
+    c.text
+  } else if c in ([ ], linebreak(), parbreak()) {
+    " "
+  } else if c.has("children") {
+    c.children.map(content-to-string).join(default: "")
+  } else if c.has("child") {
+    content-to-string(c.child)
+  } else if c.has("body") {
+    content-to-string(c.body)
+  } else {
+    ""
+  }
+}
+
 // Chord Formats
 #let format-name(name) = name.replace("#", sym.sharp).replace("b", sym.flat)
 
 #let format-chord(c) = {
   if type(c) == content {
-    c = c.text
+    c = content-to-string(c)
   }
   if type(c) == str {
     c = get-chord(c)
@@ -21,6 +41,7 @@
 }
 
 #let inline-chord(chord, fallback: false) = {
+  let chord = content-to-string(chord)
   let resolved = get-chord(chord)
   if fallback and resolved == none {
     return text("[" + chord + "]")
@@ -31,6 +52,7 @@
   text(fill: luma(50%))[\]]
 }
 #let over-chord(chord, fallback: false) = {
+  let chord = content-to-string(chord)
   let resolved = get-chord(chord)
   if fallback and resolved == none {
     return text("[" + chord + "]")
@@ -41,13 +63,13 @@
 
 #let inline-seq(chords) = {
   v(1em, weak: true)
-  for chord in chords.text.split() {
+  for chord in content-to-string(chords).split() {
     inline-chord(chord)
   }
 }
 #let over-seq(chords) = {
   v(1em, weak: true)
-  for chord in chords.text.split() {
+  for chord in content-to-string(chords).split() {
     format-chord(chord)
     h(1em)
   }

@@ -20,10 +20,6 @@
 }
 
 #let get-chord(name) = {
-  if type(name) == content {
-    name = name.text
-  }
-
   let current = chordish-state.get()
   if name in current.custom {
     return (

@@ -1,4 +1,4 @@
-#import "@local/chordish:0.3.0": section, song
+#import "@local/chordish:0.3.1": section, song
 
 #song(
   title: "Example Song",

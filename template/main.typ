@@ -1,4 +1,4 @@
-#import "@local/chordish:0.3.0": songbook
+#import "@local/chordish:0.3.1": songbook
 #show: songbook
 
 #text(size: 24pt)[*Example Songbook*]
