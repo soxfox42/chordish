@@ -34,7 +34,7 @@ def main() -> int:
     ).splitlines()
 
     for rel in tracked:
-        if rel in EXCLUDE or rel.startswith("chords/"):
+        if rel in EXCLUDE or rel.startswith(("chords/", "tests/")):
             continue
         src = root / rel
         out = dest / rel

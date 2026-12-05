@@ -27,6 +27,7 @@
               pkgs.python3
               pkgs.typst
               pkgs.tinymist
+              pkgs.tytanic
             ];
 
             env = {
